@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yanta — Intelligent automation and robotics</title>
-<meta name="description" content="In the 11th century, King Bhoja described machines that moved on their own. He called them yantas. Yanta is the return of machine-builders. Coming soon.">
+<title>Yanta: it starts with a wire</title>
+<meta name="description" content="It starts with a wire. Yanta, Karlsruhe and Ahmedabad.">
 <link rel="canonical" href="https://yanta.eu/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0c0c0b">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#d3d7d4">
 <meta property="og:site_name" content="Yanta">
-<meta property="og:title" content="Yanta — coming soon">
-<meta property="og:description" content="In the 11th century, King Bhoja wrote an Indian engineering treatise describing machines that moved on their own. He called them yantas. A thousand years later, most factories still run on manual labour. Yanta is the return of machine-builders.">
+<meta property="og:title" content="Yanta">
+<meta property="og:description" content="It starts with a wire.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yanta.eu/">
 <meta property="og:image" content="https://yanta.eu/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Yanta wordmark built from riveted bars, with one copper bar not yet in place. Coming soon.">
+<meta property="og:image:alt" content="The Yanta wordmark built from riveted bars. A copper wire runs in from the left and forms the last stroke of the final A.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +35,6 @@
       "url": "https://yanta.eu/",
       "logo": "https://yanta.eu/icon-512.png",
       "email": "hello@yanta.eu",
-      "description": "Intelligent automation and robotics for the small and mid-sized factories that still do the work by hand.",
       "location": [
         { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Karlsruhe", "addressCountry": "DE" } },
         { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressCountry": "IN" } }
@@ -51,335 +50,263 @@
   ]
 }
 </script>
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face {
     font-family: "Archivo";
-    src: url("fonts/archivo.woff2") format("woff2");
+    src: url("/fonts/archivo.woff2") format("woff2");
     font-weight: 100 900;
     font-stretch: 62% 125%;
     font-display: swap;
   }
   :root {
-    --bg: #0c0c0b;
-    --fg: #ecebe6;
-    --dim: #85847e;
-    --copper: #d17a3c;
-    --pad: clamp(20px, 3.4vw, 52px);
+    --bg: #d3d7d4;
+    --ink: #161513;
+    --dim: #474b48;
+    --copper: #cf5a1b;
+    --pad: clamp(20px, 3.4vw, 56px);
+    --bar: 15;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+  html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
   body {
     font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
-    font-size: 16px;
+    font-size: 17px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    font-kerning: normal;
   }
-  ::selection { background: var(--copper); color: var(--bg); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  ::selection { background: var(--ink); color: var(--bg); }
 
   .page {
+    position: relative;
+    overflow: hidden;
     min-height: 100svh;
     display: grid;
-    grid-template-rows: auto 1fr auto auto;
-    row-gap: clamp(24px, 4vh, 48px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(clamp(150px, 26svh, 340px), 1fr) auto auto;
     padding: var(--pad);
   }
-
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font-size: 15px; }
-  .soon { font-weight: 620; font-stretch: 116%; display: inline-flex; align-items: center; gap: 12px; }
-  .soon::before { content: ""; width: 18px; height: 4px; border-radius: 2px; background: var(--copper); }
-  .where { color: var(--dim); }
-
-  .head {
-    align-self: center;
-    font-size: clamp(1.6rem, .85rem + 2.2vw, 2.7rem);
-    font-weight: 460;
-    line-height: 1.08;
-    letter-spacing: -.03em;
-    max-width: 23em;
-    text-wrap: pretty;
+  h1 {
+    font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.6rem);
+    font-weight: 480;
+    line-height: 1;
+    letter-spacing: -.035em;
+    text-wrap: balance;
   }
-  .head .b3 { display: block; margin-top: .4em; color: var(--copper); }
 
-  h1 { font-weight: inherit; }
-  #mark {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 36svh;
-    overflow: visible;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+  #mark { grid-row: 3; display: block; width: 100%; height: auto; max-height: 44svh; }
+  #mark .bars { stroke: var(--ink); stroke-width: var(--bar); stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  #mark .still { stroke: var(--copper); stroke-width: var(--bar); stroke-linecap: round; }
+  .js #mark .still { display: none; }
+  .pins { fill: var(--bg); }
+
+  #wire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #wire path { fill: none; stroke: var(--copper); stroke-linecap: round; stroke-linejoin: round; }
+  #wire .gap { stroke: var(--bg); stroke-linecap: butt; }
+
+  footer {
+    grid-row: 4;
+    margin-top: clamp(32px, 6svh, 72px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 28px 48px;
   }
-  #mark .bar { stroke: var(--fg); stroke-width: 15; stroke-linecap: round; fill: none; }
-  #mark .bar.loose { stroke: var(--copper); }
-  #mark .pin { fill: var(--bg); }
-  .nojs { display: none; font-size: clamp(4rem, 18vw, 16rem); font-weight: 300; font-stretch: 125%; line-height: .9; letter-spacing: -.02em; }
-
-  .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 48px; flex-wrap: wrap; }
-  .about { max-width: 37ch; font-size: 16.5px; line-height: 1.5; color: var(--dim); }
-  .about em { font-style: normal; color: var(--fg); }
-  .contact { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 16.5px; }
-  .contact span { color: var(--dim); }
-  .contact a {
-    color: var(--fg);
+  footer p { max-width: 40ch; color: var(--dim); text-wrap: pretty; }
+  footer nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+  footer a { color: var(--dim); text-decoration: none; font-size: 15px; padding: 8px 0; }
+  footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+  footer a.mail {
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 560;
     text-decoration: underline;
     text-decoration-color: var(--copper);
-    text-decoration-thickness: 1.5px;
+    text-decoration-thickness: 2px;
     text-underline-offset: 6px;
-    transition: color .2s;
   }
-  .contact a:hover { color: var(--copper); }
-  .contact .legal { display: flex; gap: 18px; margin-top: 14px; font-size: 13px; }
-  .contact .legal a { color: var(--dim); text-decoration: none; }
-  .contact .legal a:hover { color: var(--fg); }
-  a:focus-visible { outline: 1.5px solid var(--copper); outline-offset: 4px; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .rv { animation: in 1.1s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) both; }
-    @keyframes in { from { opacity: 0; transform: translateY(8px); } }
-    .head .rv { animation-duration: 1.3s; }
-    /* any tap, scroll or key jumps to the end of the story */
-    .skip .rv { animation-delay: 0s !important; animation-duration: .5s !important; }
-  }
+  footer a.mail:hover { text-decoration-color: var(--ink); }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
 
   @media (max-width: 640px) {
-    .page { grid-template-rows: auto auto auto 1fr; row-gap: 44px; }
-    .head { align-self: start; margin-top: 7vh; }
-    .bottom { align-self: end; }
-    .contact { align-items: flex-start; }
-    #mark .bar { stroke-width: 20; }
+    :root { --bar: 19; }
+    footer a.mail { flex-basis: 100%; }
   }
 </style>
-<noscript><style>#mark { display: none; } .nojs { display: block; }</style></noscript>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <main class="page">
-  <header class="top rv" style="--d:.1s">
-    <span class="soon">Coming soon</span>
-    <span class="where">Karlsruhe — Ahmedabad</span>
-  </header>
+  <h1>It starts with a wire.</h1>
 
-  <p class="head"><span class="b1 rv" style="--d:.2s">In the 11th century, King Bhoja wrote an Indian engineering treatise describing machines that moved on their own. He called them yantas.</span> <span class="b2 rv" style="--d:1.2s">A thousand years later, most factories still run on manual labour.</span> <span class="b3 rv" style="--d:2.3s">Yanta is the return of machine-builders.</span></p>
+  <svg id="mark" viewBox="-10 20 1048 220" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Yanta">
+    <path class="bars" d="M0 30 75 130 150 30M75 130V230M195 230 275 30 355 230M221 165H329M400 230V30L540 230V30M585 30H745M665 30V230M790 230 870 30 950 230"/>
+    <path class="still" d="M816 165H924"/>
+    <g class="pins"><circle cx="0" cy="30" r="3.6"/><circle cx="150" cy="30" r="3.6"/><circle cx="75" cy="130" r="3.6"/><circle cx="75" cy="230" r="3.6"/><circle cx="195" cy="230" r="3.6"/><circle cx="275" cy="30" r="3.6"/><circle cx="355" cy="230" r="3.6"/><circle cx="221" cy="165" r="3.6"/><circle cx="329" cy="165" r="3.6"/><circle cx="400" cy="230" r="3.6"/><circle cx="400" cy="30" r="3.6"/><circle cx="540" cy="230" r="3.6"/><circle cx="540" cy="30" r="3.6"/><circle cx="585" cy="30" r="3.6"/><circle cx="665" cy="30" r="3.6"/><circle cx="745" cy="30" r="3.6"/><circle cx="665" cy="230" r="3.6"/><circle cx="790" cy="230" r="3.6"/><circle cx="870" cy="30" r="3.6"/><circle cx="950" cy="230" r="3.6"/><circle cx="816" cy="165" r="3.6"/><circle cx="924" cy="165" r="3.6"/></g>
+  </svg>
 
-  <h1>
-    <span class="sr">Yanta</span>
-    <span class="nojs" aria-hidden="true">YANTA</span>
-    <svg id="mark" viewBox="-9 21 968 266" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><g class="rig"></g></svg>
-  </h1>
+  <svg id="wire" aria-hidden="true"><path class="a"/><path class="gap"/><path class="b"/><g class="pins"><circle/><circle/></g></svg>
 
-  <footer class="bottom rv" style="--d:3.3s">
-    <p class="about">Intelligent automation and robotics for the small and mid-sized factories that still do the work by hand. It begins with <em>a single wire.</em> It does not end there.</p>
-    <p class="contact"><span>Write to us</span><a href="mailto:hello@yanta.eu">hello@yanta.eu</a><span class="legal"><a href="impressum/">Impressum</a><a href="privacy/">Privacy</a></span></p>
+  <footer>
+    <p>Yantra is Sanskrit for machine. We are building ours in Karlsruhe and Ahmedabad, and it isn’t ready to show yet.</p>
+    <nav aria-label="Contact and legal">
+      <a class="mail" href="mailto:hello@yanta.eu">hello@yanta.eu</a>
+      <a href="/impressum/">Impressum</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
   </footer>
 </main>
 
 <script>
 (() => {
-  /* YANTA is all straight strokes, so the wordmark is a linkage: riveted bars,
-     each hinged to the one before it. They lie folded on the floor and lift
-     themselves into letters. One bar never makes it. */
-  const svg = document.getElementById('mark');
-  const rig = svg.querySelector('.rig');
-  const NS = 'http://www.w3.org/2000/svg';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* One wire enters from the left edge, crosses the page and becomes the
+     missing stroke of the last A. Push it with the pointer and it springs back. */
+  const page = document.querySelector('.page');
+  const mark = document.getElementById('mark');
+  const wire = document.getElementById('wire');
+  const [first, gap, second] = wire.querySelectorAll('path');
+  const pins = wire.querySelectorAll('circle');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = 200, FEED = 2600;
 
-  const ang = (p, q) => Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
-  const norm = a => ((a % 360) + 540) % 360 - 180;
-  const bar = (p, q, fold, at, kids = [], o = {}) => ({
-    p, line: o.span || [p[0], p[1], q[0], q[1]], dir: ang(p, q),
-    from: norm((Array.isArray(fold) ? ang(p, fold) : fold) - ang(p, q)), at, kids, loose: !!o.loose
-  });
+  let rest = [], total = 0, cross = [0, 0], fixed = N;
+  const off = Array.from({ length: N }, () => [0, 0]);
+  const vel = Array.from({ length: N }, () => [0, 0]);
+  let fed = still ? 1 : 0, t0 = null, last = 0, running = false;
+  let mouse = null;
 
-  const letters = [
-    bar([75, 230], [75, 130], 0, 0, [                        // Y
-      bar([75, 130], [0, 30], -90, .42),
-      bar([75, 130], [150, 30], -90, .42)
-    ]),
-    bar([195, 230], [275, 30], 0, 0, [                       // A
-      bar([275, 30], [355, 230], [195, 230], .42),
-      bar([221, 165], [329, 165], [275, 30], .8)
-    ]),
-    bar([400, 230], [400, 30], 180, 0, [                     // N
-      bar([400, 30], [540, 230], 90, .42, [
-        bar([540, 230], [540, 30], [400, 30], .8)
-      ])
-    ]),
-    bar([665, 230], [665, 30], 180, 0, [                     // T
-      bar([665, 30], [745, 30], 90, .5, [], { span: [585, 30, 745, 30] })
-    ]),
-    bar([950, 230], [870, 30], 180, 0, [                     // A
-      bar([870, 30], [790, 230], [950, 230], .42),
-      bar([924, 165], [816, 165], [870, 30], 1.0, [], { loose: true })   // the missing piece
-    ])
-  ];
+  function layout() {
+    const box = page.getBoundingClientRect();
+    const m = mark.getScreenCTM();
+    const s = m.a;
+    // wordmark units to page pixels
+    const X = x => m.e + x * s - box.left, Y = y => m.f + y * s - box.top;
+    const W = box.width;
+    const top = page.querySelector('h1').getBoundingClientRect().bottom - box.top;
+    const h = Y(20) - top, at = f => top + h * f;
+    const bar = parseFloat(getComputedStyle(mark).getPropertyValue('--bar')) * s;
+    const right = X(1000), r = Math.min(h * .27, W * .15);
+    const x = right - r * 1.9, y = at(.6);              // where the loop crosses itself
+    const mid = Math.min(W * .47, x - r * 2), sway = Math.min(h * .34, W * .14);
+    const k = Math.min(1, (x - mid) / mid);             // shorter handles where there is less room
 
-  const nodes = [];
-  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
-  // folded bars are only a faint shadow on the floor until they lift
-  const GHOST = .16;
-  function build(n, parentEl, parent, li, depth) {
-    const g = el('g');
-    parentEl.appendChild(g);
-    const [x1, y1, x2, y2] = n.line;
-    n.ln = el('line', { class: n.loose ? 'bar loose' : 'bar', x1, y1, x2, y2 });
-    if (!reduce) n.ln.style.opacity = GHOST;
-    g.appendChild(n.ln);
-    const pins = [[x1, y1], [x2, y2]];
-    if (!pins.some(([x, y]) => x === n.p[0] && y === n.p[1])) pins.push(n.p);
-    for (const [cx, cy] of pins) g.appendChild(el('circle', { class: 'pin', cx, cy, r: 3.6 }));
-    Object.assign(n, { g, parent, depth, start: .55 + li * .3 + n.at, fstart: (4 - li) * .09 + (1 - n.at) * .4, cur: 0 });
-    nodes.push(n);
-    n.kids.forEach(k => build(k, g, n, li, depth + 1));
+    const d = `M${-bar * 2} ${y}
+      C${mid * .34} ${y + sway} ${mid * .6} ${y - sway * 1.1} ${mid} ${y - sway * .3}
+      C${mid + mid * .4 * k} ${y + sway * (.8 * k - .3)} ${x - r * 1.5 * k} ${y + r * .57 * k} ${x} ${y}
+      C${x + r * 1.45} ${y - r * .55} ${x + r} ${y - r * 2} ${x} ${y - r * 2}
+      S${x - r * 1.45} ${y - r * .55} ${x} ${y}
+      C${x + r} ${y + r * .38} ${right} ${y - r * .1} ${right} ${Y(80)}
+      C${right} ${Y(140)} ${X(985)} ${Y(165)} ${X(924)} ${Y(165)}
+      L${X(816)} ${Y(165)}`;
+    first.setAttribute('d', d);
+    total = first.getTotalLength();
+    rest = Array.from({ length: N }, (_, i) => {
+      const p = first.getPointAtLength(total * i / (N - 1));
+      return [p.x, p.y];
+    });
+    // from the far side of the last A's leg to the end, the wire is held
+    fixed = N - 1 - Math.ceil(170 * s / total * (N - 1));
+    // where the wire passes over itself
+    cross = [0, 0];
+    find: for (let i = 1; i < N - 1; i++)
+      for (let j = N - 2; j > i + 8; j--)
+        if (hit(rest[i], rest[i + 1], rest[j], rest[j + 1])) { cross = [i, j]; break find; }
+    for (const p of [first, second]) p.setAttribute('stroke-width', bar);
+    gap.setAttribute('stroke-width', bar * 1.9);
+    [816, 924].forEach((x, i) => {
+      pins[i].setAttribute('cx', X(x)); pins[i].setAttribute('cy', Y(165)); pins[i].setAttribute('r', 3.6 * s);
+    });
+    draw();
   }
-  letters.forEach((n, i) => build(n, rig, null, i, 0));
 
-  const loose = nodes.find(n => n.loose);
-  const set = (n, a) => {
-    a = Math.abs(a) < .01 ? 0 : +a.toFixed(2);
-    if (a !== n.cur) { n.cur = a; n.g.setAttribute('transform', a ? `rotate(${a} ${n.p[0]} ${n.p[1]})` : ''); }
-  };
-  const worldRot = n => { let r = 0; for (let p = n.parent; p; p = p.parent) r += p.cur; return r; };
-  const fade = (n, o) => { o = +o.toFixed(3); if (o !== n.op) { n.op = o; n.ln.style.opacity = o; } };
-  const D = 180 / Math.PI;
+  const side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const hit = (a, b, c, d) => side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
 
-  if (reduce) { set(loose, -90); return; }   // just let it hang
+  // smooth line through the points
+  function trace(p) {
+    if (p.length < 2) return '';
+    const f = v => v.toFixed(1);
+    let d = `M${f(p[0][0])} ${f(p[0][1])}`;
+    for (let i = 1; i < p.length - 1; i++)
+      d += `Q${f(p[i][0])} ${f(p[i][1])} ${f((p[i][0] + p[i + 1][0]) / 2)} ${f((p[i][1] + p[i + 1][1]) / 2)}`;
+    const e = p[p.length - 1];
+    return d + `L${f(e[0])} ${f(e[1])}`;
+  }
 
-  const DUR = 1.1, FDUR = .75, G = 13, DAMP = .42;
-  // the right leg runs down-right from the pin; the bar can't swing past it
-  const STOP = (ang([950, 230], [870, 30]) + 180 - 90) / D + .1;
-  const spring = p => 1 - Math.exp(-6 * p) * (Math.cos(2 * Math.PI * p) + 6 / (2 * Math.PI) * Math.sin(2 * Math.PI * p));
-  const inOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-  const outCubic = p => 1 - Math.pow(1 - p, 3);
-  const clamp = p => Math.max(0, Math.min(1, p));
-  const now = () => performance.now() / 1000;
-  const rigid = nodes.filter(n => !n.loose);
-  const endA = Math.max(...rigid.map(n => n.start)) + DUR;
-  const endF = Math.max(...nodes.map(n => n.fstart)) + FDUR;
-
-  // the loose bar: a pendulum hanging from its pin. th = angle away from straight down.
-  const P = { state: 'folded', th: 0, om: 0, lift: null, foldFrom: 0 };
-  // the machine builds itself while the story is told
-  const STORY = .1;
-  let mode = { type: 'assemble', t0: now() + STORY };
-  let running = false, last = now();
-
-  function base(n, t) {
-    if (!mode) return 0;
-    if (mode.type === 'assemble') {
-      const p = (t - mode.t0 - n.start) / DUR;
-      return p <= 0 ? n.from : p >= 1 ? 0 : n.from * (1 - spring(p));
+  function draw() {
+    const pts = rest.map((p, i) => [p[0] + off[i][0], p[1] + off[i][1]]);
+    const end = fed * (N - 1), k = Math.floor(end), shown = pts.slice(0, k + 1);
+    if (k < N - 1) {
+      const a = pts[k], b = pts[k + 1], q = end - k;
+      shown.push([a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]);
     }
-    return n.from * inOut(clamp((t - mode.t0 - n.fstart) / FDUR));
+    const j = cross[1], split = j ? Math.round((cross[0] + j) / 2) : N;
+    first.setAttribute('d', trace(shown.slice(0, split + 1)));
+    second.setAttribute('d', trace(shown.slice(split)));
+    gap.setAttribute('d', j ? trace(shown.slice(j - 3, j + 5)) : '');
+    pins[1].style.opacity = pins[0].style.opacity = fed === 1 ? 1 : 0;
   }
 
-  function stepLoose(t, dt) {
-    const pr = worldRot(loose);
-    fade(loose, P.state === 'folded' ? GHOST
-      : P.state === 'folding' ? 1 - (1 - GHOST) * inOut(clamp((t - mode.t0 - loose.fstart) / FDUR)) : 1);
-    if (P.state === 'folded') {
-      set(loose, loose.from);
-      if (mode && mode.type === 'assemble' && t - mode.t0 >= loose.start) {
-        // let go: it swings down past where it should lock, and keeps going
-        P.th = norm(loose.dir + pr + loose.from - 90) / D;
-        P.om = 0; P.state = 'free';
+  const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+  function step(dt) {
+    let energy = 0;
+    const reach = Math.min(110, page.clientWidth * .14);
+    for (let i = 1; i < N; i++) {
+      const o = off[i], v = vel[i];
+      const hold = Math.max(0, Math.min(1, (fixed - i) / 12, i / 6));
+      if (!hold) { o[0] = o[1] = v[0] = v[1] = 0; continue; }
+      const a = off[i - 1], b = off[i + 1];
+      for (const c of [0, 1]) v[c] += ((a[c] + b[c] - 2 * o[c]) * 900 - o[c] * 60 - v[c] * 5) * dt;
+      if (mouse) {
+        const dx = rest[i][0] + o[0] - mouse[0], dy = rest[i][1] + o[1] - mouse[1], l = Math.hypot(dx, dy) || 1;
+        if (l < reach) { const f = (1 - l / reach) * 5200 * dt; v[0] += dx / l * f; v[1] += dy / l * f; }
       }
-      return !!mode;
+      energy += Math.abs(v[0]) + Math.abs(v[1]) + Math.abs(o[0]) + Math.abs(o[1]);
     }
-    if (P.state === 'folding') {
-      const p = inOut(clamp((t - mode.t0 - loose.fstart) / FDUR));
-      set(loose, P.foldFrom + (loose.from - P.foldFrom) * p);
-      return true;
+    for (let i = 1; i < fixed; i++) {
+      const hold = Math.max(0, Math.min(1, (fixed - i) / 12, i / 6));
+      off[i][0] = (off[i][0] + vel[i][0] * dt) * Math.min(1, .9 + hold * .1);
+      off[i][1] = (off[i][1] + vel[i][1] * dt) * Math.min(1, .9 + hold * .1);
     }
-    if (P.state === 'lift') {
-      const L = P.lift, e = t - L.t0, jit = Math.sin(t * 38) * .012 + Math.sin(t * 23) * .008;
-      if (e < 1.6) { P.th = L.th0 + (L.peak - L.th0) * outCubic(e / 1.6) + jit * (e / 1.6); P.om = 0; }
-      else if (e < 2.05) { P.th = L.peak + jit; }
-      else { P.state = 'free'; P.om = -.5; }
-    }
-    if (P.state === 'free') {
-      for (let k = 0; k < 4; k++) {
-        const h = dt / 4;
-        P.om += (-G * Math.sin(P.th) - DAMP * P.om) * h;
-        P.th += P.om * h;
-        // swinging outward it knocks against the A's leg and bounces back
-        if (P.th < STOP) { P.th = STOP; if (P.om < 0) P.om = -P.om * .38; }
-      }
-    }
-    set(loose, P.th * D - 90 - pr);
-    return P.state === 'lift' || Math.abs(P.om) > .002 || Math.abs(P.th) > .002;
+    return energy;
   }
 
-  function frame() {
-    const t = now(), dt = Math.min(t - last, 1 / 20);
+  function frame(t) {
+    t0 ??= t;
+    const dt = Math.min((t - last) / 1000, 1 / 30);
     last = t;
-    if (mode && mode.type === 'assemble' && t - mode.t0 > endA && P.state !== 'folded') mode = null;
-    if (mode && mode.type === 'fold' && t - mode.t0 > endF) { P.state = 'folded'; mode = { type: 'assemble', t0: t - .4 }; }
-    let active = !!mode;
-    for (const n of rigid) {
-      let a = base(n, t);
-      if (n.tw) {
-        const q = (t - n.tw.t0) / 1.9;
-        if (q >= 1) n.tw = null;
-        else { if (q > 0) a += n.tw.amp * Math.sin(2 * Math.PI * .9 * q) * Math.exp(-3.2 * q) * Math.min(1, q * 5); active = true; }
-      }
-      set(n, a);
-      fade(n, !mode ? 1
-        : mode.type === 'assemble' ? GHOST + (1 - GHOST) * clamp((t - mode.t0 - n.start) / .5)
-        : 1 - (1 - GHOST) * inOut(clamp((t - mode.t0 - n.fstart) / FDUR)));
+    let busy = mouse !== null;
+    if (fed < 1) {
+      const p = Math.min(1, (t - t0) / FEED);
+      fed = p === 1 ? 1 : ease(p);
+      busy = true;
+      // it seats, and the knock runs back along the wire
+      if (fed === 1) for (let i = fixed - 40; i < fixed; i++) vel[i][0] = 260 * Math.sin(Math.PI * (i - fixed + 40) / 40);
     }
-    if (stepLoose(t, dt)) active = true;
-    if (active) requestAnimationFrame(frame); else running = false;
+    for (let k = 0; k < 4; k++) if (step(dt / 4) > 6) busy = true;
+    draw();
+    running = busy;
+    if (busy) requestAnimationFrame(frame);
   }
-  const kick = () => { if (!running) { running = true; last = now(); requestAnimationFrame(frame); } };
-  kick();
+  const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
 
-  // Idle life: a joint tests itself now and then.
-  (function twitch() {
-    setTimeout(() => {
-      if (!mode && !document.hidden) {
-        const n = rigid[Math.floor(Math.random() * rigid.length)];
-        const s = Math.random() < .5 ? -1 : 1;
-        n.tw = { t0: now(), amp: s * (n.depth ? 8 + Math.random() * 8 : 2.5 + Math.random() * 2) };
-        kick();
-      }
-      twitch();
-    }, 4000 + Math.random() * 5000);
-  })();
-
-  // And every so often it tries to lift the last piece into place. Not yet.
-  (function attempt() {
-    setTimeout(() => {
-      if (!mode && !document.hidden && P.state === 'free' && Math.abs(P.th) < .35) {
-        P.lift = { t0: now(), th0: P.th, peak: (64 + Math.random() * 18) / D };
-        P.state = 'lift';
-        kick();
-      }
-      attempt();
-    }, 9000 + Math.random() * 7000);
-  })();
-
-  // Returning visitors shouldn't have to sit through the story again.
-  const skipEvents = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
-  function skip() {
-    document.documentElement.classList.add('skip');
-    if (mode && mode.type === 'assemble' && mode.t0 > now()) { mode.t0 = now(); kick(); }
-    skipEvents.forEach(e => removeEventListener(e, skip));
-  }
-  skipEvents.forEach(e => addEventListener(e, skip, { passive: true }));
-
-  // Touch it and it folds up and tries again.
-  svg.addEventListener('click', () => {
-    if (mode) return;
-    rigid.forEach(n => n.tw = null);
-    P.foldFrom = loose.cur; P.state = 'folding';
-    mode = { type: 'fold', t0: now() };
-    kick();
-  });
+  layout();
+  addEventListener('resize', layout);
+  document.fonts?.ready.then(layout);
+  if (still) return;
+  wake();
+  let idle;
+  addEventListener('pointermove', e => {
+    const b = page.getBoundingClientRect();
+    mouse = [e.clientX - b.left, e.clientY - b.top];
+    clearTimeout(idle);
+    idle = setTimeout(() => { mouse = null; }, 900);
+    wake();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mouse = null; });
 })();
-
-console.log('%cYanta', 'font:600 22px Archivo,sans-serif;color:#d17a3c', '\nReading the source? Good sign. hello@yanta.eu');
 </script>
 </body>
 </html>
