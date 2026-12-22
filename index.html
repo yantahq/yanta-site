@@ -7,8 +7,8 @@
 <meta name="description" content="The world is still wired by hand. Not for long.">
 <link rel="canonical" href="https://yanta.eu/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f05a22">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101314">
 <meta property="og:site_name" content="Yanta">
 <meta property="og:title" content="Yanta">
 <meta property="og:description" content="The world is still wired by hand. Not for long.">
@@ -56,9 +56,10 @@
     font-display: swap;
   }
   :root {
-    --bg: #f05a22;
-    --ink: #17110e;
-    --light: #fff;
+    --bg: #101314;
+    --ink: #f2eee3;
+    --wire: #484b4d;
+    --gold: #d3b681;
     --pad: clamp(20px, 3.6vw, 60px);
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -84,7 +85,7 @@
 
   .logo { display: block; width: clamp(150px, 14.5vw, 240px); height: auto; }
   .logo .bars, .logo .still { fill: none; stroke: var(--ink); stroke-width: 21; stroke-linecap: round; stroke-linejoin: round; }
-  .logo .still { stroke: var(--light); }
+  .logo .still { stroke: var(--gold); }
   .logo .pins { fill: var(--bg); }
 
   h1 {
@@ -96,7 +97,7 @@
     line-height: .96;
     letter-spacing: -.045em;
   }
-  h1 span { display: block; margin-top: .28em; }
+  h1 span { display: block; margin-top: .28em; color: var(--gold); }
 
   footer {
     margin-top: auto;
@@ -109,7 +110,7 @@
   footer a { color: var(--ink); text-decoration: none; font-size: clamp(14px, 3.9vw, 15px); padding: 8px 0; }
   footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
   footer a.mail { margin-right: auto; font-size: clamp(16px, 4.6vw, 18px); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  footer a.mail:hover { text-decoration-color: var(--light); }
+  footer a.mail:hover { text-decoration-color: var(--gold); }
   a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
 
   @media (max-aspect-ratio: 1/1) {
@@ -148,7 +149,7 @@
   const ctx = canvas.getContext('2d');
   const css = getComputedStyle(document.documentElement);
   const color = n => css.getPropertyValue(n).trim();
-  const BG = color('--bg'), INK = color('--ink'), LIGHT = color('--light');
+  const BG = color('--bg'), WIRE = color('--wire'), GOLD = color('--gold');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // same tangle on every visit
@@ -193,8 +194,8 @@
         ay: span * (.26 + rnd() * .22), ax: Math.min(span, W * .5) * (.12 + rnd() * .2), mid: y0 + span / 2, y
       };
     });
-    // the light one starts in the thick of it
-    wires.light = Math.floor(n * .3);
+    // the gold one starts in the thick of it
+    wires.gold = Math.floor(n * .3);
     draw();
   }
 
@@ -204,7 +205,7 @@
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = ctx.lineJoin = 'round';
     const soft = Math.max(W * .42, 210), edge = front * W;
-    const order = wires.map((_, i) => i).sort((a, b) => (a === wires.light) - (b === wires.light) || (a * 7) % wires.length - (b * 7) % wires.length);
+    const order = wires.map((_, i) => i).sort((a, b) => (a === wires.gold) - (b === wires.gold) || (a * 7) % wires.length - (b * 7) % wires.length);
     for (const k of order) {
       const w = wires[k], s = Math.sin;
       ctx.beginPath();
@@ -215,7 +216,7 @@
           const dy = w.shift + w.ay * (s(x * w.up[0].f + w.up[0].p) + .6 * s(x * w.up[1].f * 1.9 + w.up[1].p));
           const dx = w.ax * (s(x * w.side[0].f * 1.6 + w.side[0].p) + .5 * s(x * w.side[1].f * 2.3 + w.side[1].p));
           // keep the tangle inside its band
-          const t = y + dy - w.mid, lim = (wires.length - 1) * gap * .6;
+          const t = y + dy - w.mid, lim = (wires.length - 1) * gap * .55;
           y += (w.mid + lim * Math.tanh(t / lim) - y) * m;
           x += dx * m;
         }
@@ -226,7 +227,7 @@
       });
       const thick = gap * .5;
       ctx.strokeStyle = BG; ctx.lineWidth = thick + Math.max(2.5, gap * .3); ctx.stroke();
-      ctx.strokeStyle = k === wires.light ? LIGHT : INK; ctx.lineWidth = thick; ctx.stroke();
+      ctx.strokeStyle = k === wires.gold ? GOLD : WIRE; ctx.lineWidth = thick; ctx.stroke();
     }
   }
 
