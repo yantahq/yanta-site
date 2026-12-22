@@ -5,7 +5,7 @@
   font-stretch: 62% 125%;
   font-display: swap;
 }
-:root { --bg: #d3d7d4; --fg: #161513; --dim: #474b48; --copper: #cf5a1b; --pad: clamp(20px, 3.4vw, 56px); }
+:root { --bg: #fff; --fg: #17110e; --dim: #514a46; --copper: #f05a22; --pad: clamp(20px, 3.4vw, 56px); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
 body { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 16.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; padding: var(--pad); }
